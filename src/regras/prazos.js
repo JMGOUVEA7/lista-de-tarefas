@@ -1,3 +1,13 @@
-// Etapa 1 (E17): as regras do prazo e da prioridade.
-// Aqui entram pesoDaPrioridade, situacaoDoPrazo, proximoPrazo e textoDoPrazo,
-// cada uma com export, e os testes delas em prazos.test.js, nesta mesma pasta.
+// Etapa 1 (E17). O peso de cada prioridade: quanto maior, mais urgente.
+export function pesoDaPrioridade(prioridade) {
+  switch (prioridade) {
+    case 'alta':
+      return 3;
+    case 'media':
+      return 2;
+    case 'baixa':
+      return 1;
+    default:
+      return 0;
+  }
+}
