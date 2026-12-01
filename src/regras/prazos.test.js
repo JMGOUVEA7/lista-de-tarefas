@@ -1,4 +1,6 @@
-import { pesoDaPrioridade } from './prazos.js';
+import { pesoDaPrioridade, proximoPrazo, situacaoDoPrazo } from './prazos.js';
+
+const HOJE = new Date(2026, 10, 10); // 10 de novembro de 2026 (o mês começa em 0)
 
 test.each([
   ['alta', 3],
@@ -7,4 +9,30 @@ test.each([
   ['urgente', 0],
 ])('pesoDaPrioridade(%s) devolve %s', (prioridade, peso) => {
   expect(pesoDaPrioridade(prioridade)).toBe(peso);
+});
+
+test.each([
+  [null, 'sem-prazo'],
+  ['2026-11-07', 'atrasada'],
+  ['2026-11-09', 'atrasada'],
+  ['2026-11-10', 'vence-hoje'],
+  ['2026-11-11', 'em-dia'],
+  ['2026-11-15', 'em-dia'],
+])('situacaoDoPrazo(%s) devolve %s', (prazo, situacao) => {
+  expect(situacaoDoPrazo(prazo, HOJE)).toBe(situacao);
+});
+
+test('a hora de hoje não muda a situação', () => {
+  const quaseMeiaNoite = new Date(2026, 10, 10, 23, 59);
+  expect(situacaoDoPrazo('2026-11-10', quaseMeiaNoite)).toBe('vence-hoje');
+});
+
+test.each([
+  ['2026-11-10', 'semanal', '2026-11-17'],
+  ['2026-11-10', 'diaria', '2026-11-11'],
+  ['2026-11-12', 'semanal', '2026-11-19'],
+  ['2026-10-27', 'semanal', '2026-11-17'],
+  ['2026-11-28', 'semanal', '2026-12-05'],
+])('proximoPrazo(%s, %s) devolve %s', (prazo, frequencia, esperado) => {
+  expect(proximoPrazo(prazo, frequencia, HOJE)).toBe(esperado);
 });

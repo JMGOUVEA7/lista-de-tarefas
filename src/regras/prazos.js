@@ -1,3 +1,5 @@
+import { diasAte, somarDias } from '../utils/datas.js';
+
 // Etapa 1 (E17). O peso de cada prioridade: quanto maior, mais urgente.
 export function pesoDaPrioridade(prioridade) {
   switch (prioridade) {
@@ -10,4 +12,30 @@ export function pesoDaPrioridade(prioridade) {
     default:
       return 0;
   }
+}
+
+// Etapa 1 (E17). A situação do prazo. O texto devolvido é também a cor da tarefa na tela.
+export function situacaoDoPrazo(prazo, hoje) {
+  if (prazo === null) {
+    return 'sem-prazo';
+  }
+  const dias = diasAte(prazo, hoje);
+  if (dias < 0) {
+    return 'atrasada';
+  } else if (dias === 0) {
+    return 'vence-hoje';
+  } else {
+    return 'em-dia';
+  }
+}
+
+// Etapa 1 (E17). O prazo da próxima vez de uma tarefa que se repete.
+// A próxima data fica sempre depois de hoje: enquanto não ficar, pula mais um período.
+export function proximoPrazo(prazo, frequencia, hoje) {
+  const dias = frequencia === 'diaria' ? 1 : 7;
+  let novo = somarDias(prazo, dias);
+  while (diasAte(novo, hoje) <= 0) {
+    novo = somarDias(novo, dias);
+  }
+  return novo;
 }
