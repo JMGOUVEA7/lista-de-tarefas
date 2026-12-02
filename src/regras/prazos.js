@@ -39,3 +39,16 @@ export function proximoPrazo(prazo, frequencia, hoje) {
   }
   return novo;
 }
+
+export function textoDoPrazo(prazo, hoje) {
+  const prazoTexto = hoje - prazo 
+  if (prazoTexto === 0){
+    return `Vence hoje`
+  } 
+  else if (prazoTexto < 0){
+    return `Atrasado há ${(prazoTexto * -1) === 1 ? 'dia': 'dias'}`
+  } 
+  else if (prazoTexto > 0){
+    return `Vence ${prazoTexto === 1 ? 'amanhã' : `em ${prazoTexto} dias`}`
+  } 
+}

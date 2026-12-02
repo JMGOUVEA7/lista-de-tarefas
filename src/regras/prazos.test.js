@@ -36,3 +36,7 @@ test.each([
 ])('proximoPrazo(%s, %s) devolve %s', (prazo, frequencia, esperado) => {
   expect(proximoPrazo(prazo, frequencia, HOJE)).toBe(esperado);
 });
+
+test.each([
+  
+])
