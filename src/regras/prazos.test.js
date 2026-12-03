@@ -1,4 +1,4 @@
-import { pesoDaPrioridade, proximoPrazo, situacaoDoPrazo } from './prazos.js';
+import { pesoDaPrioridade, proximoPrazo, situacaoDoPrazo, textoDoPrazo } from './prazos.js';
 
 const HOJE = new Date(2026, 10, 10); // 10 de novembro de 2026 (o mês começa em 0)
 
@@ -38,5 +38,11 @@ test.each([
 });
 
 test.each([
-  
-])
+  ['2026-11-07', '2026-11-07', 'Atrasada há 3 dias'],
+  ['2026-11-09', '2026-11-07', 'Atrasada há 1 dia'],
+  ['2026-11-10', '2026-11-07', 'Vence hoje'],
+  ['2026-11-11', '2026-11-07', 'Vence amanhã'],
+  ['2026-11-15', '2026-11-07', 'Vence em 5 dias'],
+])('textoDoPrazo(%s, %s) devolve %s', (prazo, hoje, esperado) => {
+  expect(textoDoPrazo(prazo, hoje)).toBe(esperado);
+});
