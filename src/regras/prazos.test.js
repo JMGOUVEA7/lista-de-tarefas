@@ -38,11 +38,11 @@ test.each([
 });
 
 test.each([
-  ['2026-11-07', '2026-11-07', 'Atrasada há 3 dias'],
-  ['2026-11-09', '2026-11-07', 'Atrasada há 1 dia'],
-  ['2026-11-10', '2026-11-07', 'Vence hoje'],
-  ['2026-11-11', '2026-11-07', 'Vence amanhã'],
-  ['2026-11-15', '2026-11-07', 'Vence em 5 dias'],
+  ['2026-11-07', '2026-11-10', 'Atrasada há 3 dias'],
+  ['2026-11-09', '2026-11-10', 'Atrasada há 1 dia'],
+  ['2026-11-10', '2026-11-10', 'Vence hoje'],
+  ['2026-11-11', '2026-11-10', 'Vence amanhã'],
+  ['2026-11-15', '2026-11-10', 'Vence em 5 dias'],
 ])('textoDoPrazo(%s, %s) devolve %s', (prazo, hoje, esperado) => {
   expect(textoDoPrazo(prazo, hoje)).toBe(esperado);
 });
