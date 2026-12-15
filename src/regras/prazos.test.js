@@ -11,6 +11,9 @@ test.each([
   expect(pesoDaPrioridade(prioridade)).toBe(peso);
 });
 
+
+// teste situacaoDoPrazo
+
 test.each([
   [null, 'sem-prazo'],
   ['2026-11-07', 'atrasada'],
@@ -27,6 +30,9 @@ test('a hora de hoje não muda a situação', () => {
   expect(situacaoDoPrazo('2026-11-10', quaseMeiaNoite)).toBe('vence-hoje');
 });
 
+
+// teste proximoPrazo
+
 test.each([
   ['2026-11-10', 'semanal', '2026-11-17'],
   ['2026-11-10', 'diaria', '2026-11-11'],
@@ -37,12 +43,19 @@ test.each([
   expect(proximoPrazo(prazo, frequencia, HOJE)).toBe(esperado);
 });
 
+
+// teste textoDoPrazo
+
+test('Sem prazo', () => {
+  expect(textoDoPrazo(null, HOJE)).toBe('Sem prazo')
+});
+
 test.each([
-  ['2026-11-07', '2026-11-10', 'Atrasada há 3 dias'],
-  ['2026-11-09', '2026-11-10', 'Atrasada há 1 dia'],
-  ['2026-11-10', '2026-11-10', 'Vence hoje'],
-  ['2026-11-11', '2026-11-10', 'Vence amanhã'],
-  ['2026-11-15', '2026-11-10', 'Vence em 5 dias'],
-])('textoDoPrazo(%s, %s) devolve %s', (prazo, hoje, esperado) => {
-  expect(textoDoPrazo(prazo, hoje)).toBe(esperado);
+  ['2026-11-07', 'Atrasada há 3 dias'],
+  ['2026-11-09', 'Atrasada há 1 dia'],
+  ['2026-11-10', 'Vence hoje'],
+  ['2026-11-11', 'Vence amanhã'],
+  ['2026-11-15', 'Vence em 5 dias'],
+])('textoDoPrazo(%s, %s) devolve %s', (prazo, esperado) => {
+  expect(textoDoPrazo(prazo, HOJE)).toBe(esperado);
 });

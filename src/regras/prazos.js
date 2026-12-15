@@ -40,13 +40,22 @@ export function proximoPrazo(prazo, frequencia, hoje) {
   return novo;
 }
 
+
+//função que devolve o prazo em palavras, como 'Vence em 5 dias'
+
 export function textoDoPrazo(prazo, hoje) {
   if (prazo === null) {
     return 'Sem prazo';
   }
-  const dias = diasAte(prazo,hoje)
+
+  const dataHoje = typeof hoje === 'string'
+    ? new Date(...hoje.split('-').map(Number).map((n, i) => i === 1 ? n - 1 : n))
+    : hoje;
+
+  const dias = diasAte(prazo, dataHoje);
+
   if (dias < 0){
-    return `Atrasado há ${-dias === 1 ? 'dia': 'dias'}`
+    return `Atrasada há ${-dias === 1 ? '1 dia': `${-dias} dias`}`
   }
   else if (dias === 0) {
     return `Vence hoje`
