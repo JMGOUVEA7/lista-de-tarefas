@@ -1,4 +1,5 @@
 import Tarefa from './Tarefa.js';
+import ErroDeTarefa from './ErroDeTarefa.js';
 
 const HOJE = new Date(2026, 10, 10); // 10 de novembro de 2026 (o mês começa em 0)
 
@@ -81,4 +82,38 @@ test('prazoEmTexto retorna Concluído', () => {
 test('concluir uma tarefa comum devolve null', () => {
   const luz = new Tarefa({ titulo: 'Pagar a conta de luz' });
   expect(luz.concluir()).toBe(null);
+});
+
+// teste metodo validar
+
+test('a tarefa recusa o título vazio', () => {
+  expect(() => new Tarefa({ titulo: '   ' })).toThrow('Escreva o título da tarefa.');
+  expect(() => new Tarefa({ titulo: '   ' })).toThrow(ErroDeTarefa);
+});
+
+test('a tarefa guarda o título sem os espaços das pontas', () => {
+  const regar = new Tarefa({ titulo: '  Regar as plantas  ' });
+  expect(regar.titulo).toBe('Regar as plantas');
+});
+
+test('título com menos de 3 letras', () => {
+  expect(() => new Tarefa({ titulo: 'ab' }))
+    .toThrow('O título precisa de pelo menos 3 letras.');
+});
+
+test('prioridade inválida', () => {
+  expect(() => new Tarefa({ titulo: 'Tarefa válida', prioridade: 'urgente' }))
+    .toThrow('Escolha a prioridade: alta, média ou baixa.');
+});
+
+test('prazo inválido', () => {
+  expect(() => new Tarefa({ titulo: 'Tarefa válida', prazo: '10/11/2026' }))
+    .toThrow('Use uma data no formato AAAA-MM-DD.');
+});
+
+
+test('Pão é um título válido', () => {
+  const tarefa = new Tarefa({ titulo: 'Pão' });
+
+  expect(tarefa.titulo).toBe('Pão');
 });

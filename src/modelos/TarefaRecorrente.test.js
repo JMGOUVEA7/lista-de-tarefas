@@ -45,3 +45,11 @@ test('a próxima diária vence amanhã', () => {
   });
   expect(remedio.concluir(HOJE).prazo).toBe('2026-11-11');
 });
+
+// teste da validação
+
+test('sem prazo', () => {
+  expect(() => new TarefaRecorrente({ titulo: 'Tarefa válida'}))
+    .toThrow('Tarefa que se repete precisa de prazo.');
+});
+
