@@ -1,5 +1,6 @@
 import { pesoDaPrioridade, situacaoDoPrazo, textoDoPrazo } from '../regras/prazos.js';
 
+
 // Etapa 2 (E18). A forma de todas as tarefas da lista.
 export default class Tarefa {
   constructor(dados) {
@@ -8,8 +9,10 @@ export default class Tarefa {
     this.prazo = dados.prazo ?? null;
     this.concluida = dados.concluida ?? false;
   }
+  // Etapa 3 (E19): devolve a tarefa que nasce depois desta. A comum não gera nenhuma.
   concluir() {
     this.concluida = true;
+    return null;
   }
   get rotuloDaPrioridade() {
     switch (this.prioridade) {

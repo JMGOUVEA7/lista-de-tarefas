@@ -75,3 +75,10 @@ test('prazoEmTexto retorna Concluído', () => {
   const luz = new Tarefa({titulo: 'Pagar a conta de luz', prazo: '2026-11-10', concluida: true});
   expect(luz.prazoEmTexto(HOJE)).toBe('Concluída');
 });
+
+// teste metodo concluir retorna null
+
+test('concluir uma tarefa comum devolve null', () => {
+  const luz = new Tarefa({ titulo: 'Pagar a conta de luz' });
+  expect(luz.concluir()).toBe(null);
+});
