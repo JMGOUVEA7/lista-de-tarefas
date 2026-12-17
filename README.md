@@ -1,49 +1,64 @@
-# Kit da lista de tarefas (Projeto 3)
+# Lista de tarefas
 
-Este é o começo do seu repositório `lista-de-tarefas`. A tela já vem pronta: você escreve as
-regras e as classes em `src/`, com testes no Jest, e a tela usa o que você escreveu.
+Aplicação web para criar e organizar tarefas. É possível definir prioridade e prazo, marcar tarefas como concluídas, criar tarefas recorrentes e filtrar a lista. Os dados ficam salvos no navegador.
 
-## O que vem pronto
+## Requisitos
 
-| Arquivo | O que é |
-|---|---|
-| `package.json` | a ficha do projeto, com o script `test` e o Jest |
-| `package-lock.json` | a versão exata de cada pacote, para todos instalarem as mesmas |
-| `babel.config.json` | deixa o Jest entender `import` e `export` |
-| `serve.json` | avisa ao navegador que busque sempre a versão nova dos seus arquivos |
-| `web/` | a tela pronta: `index.html`, `estilo.css` e `tela.js`. Não precisa mexer |
-| `src/utils/datas.js` | as datas do kit: `diasAte`, `somarDias`, `paraPrazo` e `ehDataValida` |
-| `src/utils/datas.test.js` | os testes das datas do kit, que já passam |
-| os outros arquivos de `src/` | vazios, com um comentário dizendo a etapa e o que entra em cada um |
+- Node.js e npm instalados
+- Navegador moderno
 
-## Primeiros passos
+## Instalação
 
-1. Descompacte, renomeie a pasta para `lista-de-tarefas` e abra no VS Code (`code .`)
-2. No terminal, `npm install`
-3. `npm test`: os testes das datas do kit passam
-4. Crie o `.gitignore` com a linha `node_modules/`
-5. `git init`, o primeiro commit e o repositório **público** `lista-de-tarefas` no GitHub
-6. `npx serve .` e abra `http://localhost:3000/web/` no navegador
-
-Não abra o `index.html` com dois cliques: pelo endereço `file://`, o navegador não importa os
-arquivos de `src/`. Use sempre o `npx serve .`, rodado na pasta do `package.json`.
-
-## A tela
-
-A tela cresce com o projeto. Até a etapa 1, ela mostra só o que falta. Com as funções de
-`src/regras/prazos.js`, aparecem as tarefas de demonstração. Com a classe `Tarefa`, o botão
-Concluir funciona. Com a `ListaDeTarefas`, funcionam o formulário, o Remover e a tarefa que se
-repete. Depois vêm as mensagens de erro, o salvamento e as tarefas de exemplo da internet.
-
-No fim da página, a lista **O que a página usa** confere cada função e cada classe com os exemplos
-do enunciado e diz o que ainda falta. Salvou um arquivo? Recarregue a página.
-
-## Comandos
+No terminal, entre na pasta do projeto e instale as dependências:
 
 ```bash
-npm test        # os testes do Jest
-npx serve .     # a tela no navegador, em http://localhost:3000/web/
+npm install
 ```
 
-O enunciado completo, com as etapas e a rubrica, está na página do curso, em **Projetos**. Na
-etapa 6, troque este arquivo pelo README do seu projeto.
+## EXECUTAR A APLICAÇÃO
+
+Na raiz do projeto, rode:
+
+```bash
+npx serve .
+```
+
+Abra http://localhost:3000/web/ no navegador. A página precisa ser aberta pelo servidor para carregar os módulos JavaScript.
+
+## EXECUTAR OS TESTES
+
+```bash
+npm test
+```
+
+Os testes usam Jest e verificam as regras de prazo, os modelos de tarefa, a lista, o armazenamento e a conversão de exemplos.
+
+## O QUE A APLICAÇÃO FAZ
+
+- Cria tarefas com título, prioridade e prazo opcional.
+- Valida os dados e informa erros associados ao campo correspondente.
+- Mostra se uma tarefa está atrasada, vence hoje ou ainda está em dia.
+- Permite concluir tarefas e filtrar a lista.
+- Cria a próxima tarefa quando uma tarefa recorrente é concluída.
+- Salva e carrega tarefas usando o armazenamento local do navegador.
+- Importa tarefas pendentes da API DummyJSON.
+
+## ESTRUTURA DE SRC/
+
+| Pasta/arquivo | Responsabilidade |
+| --- | --- |
+| `modelos/ErroDeTarefa.js` | Erro específico para problemas nos dados da tarefa. |
+| `modelos/Tarefa.js` | Modelo de tarefa comum, com validação, prioridade e situação do prazo. |
+| `modelos/TarefaRecorrente.js` | Modelo de tarefa que gera a próxima ocorrência ao ser concluída. |
+| `modelos/ListaDeTarefas.js` | Adiciona, busca, conclui, remove e importa tarefas. |
+| `regras/prazos.js` | Calcula prioridade, situação, texto e próxima data de prazo. |
+| `utils/datas.js` | Valida e manipula datas no formato `AAAA-MM-DD`. |
+| `servicos/armazenamento.js` | Salva e carrega tarefas no armazenamento fornecido. |
+| `servicos/exemplos.js` | Busca exemplos na API, filtra as pendentes e converte os dados. |
+| Arquivos `*.test.js` | Testes automatizados dos módulos correspondentes. |
+
+## CAPTURAS DE TELA
+
+![a lista no computador](docs/computador.png)
+![a lista no computador](docs/celular.png)
+
